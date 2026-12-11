@@ -1,5 +1,7 @@
 # Inline
 
+**[Launch Live App →](https://closedlinks.github.io/<your-repo-name>/)**
+
 A minimalist, single-file to-do list web app with natural language task parsing, local storage persistence, and calendar integration.
 
 ## Features
@@ -10,7 +12,7 @@ A minimalist, single-file to-do list web app with natural language task parsing,
 * **Task Details & Subtasks:** Expand any task (`⋯`) to add freeform notes and checkable subtasks.
 * **Drag-and-Drop & Inline Editing:** Drag tasks to reorder your list, or double-click any task title to edit and re-parse its text, date, priority, or tags.
 * **Calendar Export:** Send dated tasks directly to **Google Calendar** or **Outlook**, or copy individual/all open dated tasks to your clipboard in `.ics` format.
-* **Zero-Dependency & Offline-Ready:** Built entirely in a single `index.html` file with automatic `localStorage` saving, undo toasts, and automatic/manual light & dark themes.[cite: 1]
+* **Zero-Dependency & Offline-Ready:** Built entirely in a single `index.html` file with automatic `localStorage` saving, undo toasts, and automatic/manual light & dark themes.
 
 ## Quick-Add Syntax
 
@@ -21,7 +23,7 @@ A minimalist, single-file to-do list web app with natural language task parsing,
 | **ISO Dates** | `2026-12-25` | Sets exact due date |
 | **Time** | `5pm`, `14:30`, `at 9:15 am` | Sets due time (defaults to today if no date is specified) |
 | **Priority** | `!`, `!!`, `!!!` | Sets priority level 1 (low/blue), 2 (medium/amber), or 3 (high/red) |
-| **Tags** | `#work`, `#health` | Adds clickable category tags |[cite: 1]
+| **Tags** | `#work`, `#health` | Adds clickable category tags |
 
 ## Keyboard Shortcuts
 
@@ -29,10 +31,9 @@ A minimalist, single-file to-do list web app with natural language task parsing,
 * `/` — Focus the search bar
 * `Enter` — Save new task, subtask, or inline edit
 * `Esc` — Cancel inline editing
-* `Double-click` — Edit an existing task inline[cite: 1]
+* `Double-click` — Edit an existing task inline
 
 ## Getting Started
 
-1. Download or clone `index.html`.
-2. Open `index.html` directly in any modern web browser—no build steps, servers, or dependencies required.
-3. *(Optional)* Host it for free by pushing `index.html` to a GitHub repository and enabling **GitHub Pages**.[cite: 1]
+* **Use Online:** Open the **[Live App](https://closedlinks.github.io/<your-repo-name>/)** in any browser. Your tasks are saved locally in your browser storage.
+* **Run Offline:** Download `index.html` and open it directly in any modern web browser—no installation, server, or internet connection required.
