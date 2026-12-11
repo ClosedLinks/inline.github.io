@@ -66,7 +66,7 @@ footer .cal{margin:0}
 </head>
 <body>
 <main>
-<header><h1>Inline<span id="count"></span></h1><span><button class="ic" id="th" title="Theme">◐</button><button class="ic" id="help" title="Shortcuts">?</button></span></header>
+<header><h1>Inline<span id="count"></span></h1><span><button class="ic" id="hr" title="Switch 12 / 24-hour clock"></button><button class="ic" id="th" title="Theme">◐</button><button class="ic" id="help" title="Shortcuts">?</button></span></header>
 <input id="add" placeholder="Dentist friday 4pm !2 #health" autocomplete="off" autofocus>
 <div id="hint"></div>
 <div id="week"></div>
@@ -104,11 +104,13 @@ function parse(raw){
   if(time&&!due)due=today();
   return{t:s.replace(/\s+/g," ").trim(),due:due,time:time,p:p,tags:tags};
 }
+var H12=true;try{var hh=localStorage.getItem(KEY+"-h");if(hh)H12=hh==="12"}catch(e){}
+function fmtT(tm){if(!H12)return tm;var p=tm.split(":"),h=+p[0],ap=h>=12?"pm":"am";h=h%12||12;return h+(p[1]==="00"?"":":"+p[1])+ap}
 function fmtDue(t){
   if(!t.due)return"";var td=today(),l;
   if(t.due===td)l="Today";else if(t.due===addDays(1))l="Tomorrow";
   else{var d=new Date(t.due+"T00:00");l=WD[d.getDay()].replace(/^./,function(c){return c.toUpperCase()})+" "+d.getDate()+"/"+(d.getMonth()+1)}
-  return l+(t.time?" "+t.time:"");
+  return l+(t.time?" "+fmtT(t.time):"");
 }
 function gcal(t){
   var d=t.due.replace(/-/g,""),dates;
@@ -238,6 +240,8 @@ function copy(txt){
 }
 $("#ics").onclick=function(){var l=S.tasks.filter(function(t){return t.due&&!t.done});l.length?copy(ics(l)):toast("No dated open tasks yet.")};
 $("#th").onclick=function(){var r=document.documentElement,d=r.dataset.theme==="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);r.dataset.theme=d?"light":"dark";try{localStorage.setItem(KEY+"-th",r.dataset.theme)}catch(e){}};
+function setHr(){$("#hr").textContent=H12?"12h":"24h"}setHr();
+$("#hr").onclick=function(){H12=!H12;try{localStorage.setItem(KEY+"-h",H12?"12":"24")}catch(e){}setHr();render();inp.dispatchEvent(new Event("input"))};
 $("#help").onclick=function(){toast("n new · / search · double-click edit · drag to reorder · !!! priority · #tag")};
 document.addEventListener("keydown",function(e){
   var tg=e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA")return;
