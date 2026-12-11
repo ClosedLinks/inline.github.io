@@ -35,5 +35,5 @@ A minimalist, single-file to-do list web app with natural language task parsing,
 
 ## Getting Started
 
-* **Use Online:** Open the **[Live App](https://closedlinks.github.io/<your-repo-name>/)** in any browser. Your tasks are saved locally in your browser storage.
+* **Use Online:** Open the **[Inline](https://closedlinks.github.io/inline.github.io/)** in any browser. Your tasks are saved locally in your browser storage.
 * **Run Offline:** Download `index.html` and open it directly in any modern web browser—no installation, server, or internet connection required.
