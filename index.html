@@ -10,32 +10,35 @@
 :root{--bg:#fbfbfa;--fg:#1c1c1a;--mut:#8a8a85;--line:#e8e8e4;--card:#fff;--acc:#4f46e5;--p1:#3b82f6;--p2:#f59e0b;--p3:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--fg:#ececea;--mut:#8b8b86;--line:#2a2a28;--card:#1b1b1a;--acc:#818cf8}}
 :root[data-theme="dark"]{--bg:#141413;--fg:#ececea;--mut:#8b8b86;--line:#2a2a28;--card:#1b1b1a;--acc:#818cf8}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:28px 18px 80px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;min-height:100%;margin:0 auto;padding:16px 16px 20px;display:flex;flex-direction:column}
+#list{flex:1;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1 span{text-transform:none;letter-spacing:0;font-weight:400;margin-left:10px}
 h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0;font-weight:600}
 .ic{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;padding:4px 8px;border-radius:6px}
 .ic:hover{color:var(--fg);background:var(--line)}
-#add{width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);outline:none}
+#add{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg);outline:none}
 #add:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
-#hint{color:var(--mut);font-size:12px;margin:8px 4px 16px;min-height:18px}
+#hint{color:var(--mut);font-size:12px;margin:6px 4px 0}#hint:empty{display:none}
 #hint b{color:var(--acc);font-weight:600}
-#week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
-.day{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 0;text-align:center;cursor:pointer;font-size:11px;color:var(--mut)}
-.day b{display:block;font-size:16px;color:var(--fg);font-weight:600}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 8px}
+.day{position:relative;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 0;text-align:center;cursor:pointer;font-size:11px;line-height:1.25;color:var(--mut)}
+.day b{display:block;font-size:15px;color:var(--fg);font-weight:600}
 .day.on{border-color:var(--acc)}.day.today b{color:var(--acc)}
-.day i{display:block;height:4px;margin-top:3px}.day i:after{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--acc);opacity:var(--d,0)}
-#bar{display:flex;gap:4px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.day i{position:absolute;top:5px;right:6px;width:4px;height:4px;border-radius:50%;background:var(--acc);opacity:var(--d,0)}
+@media(min-width:560px){.day{display:flex;justify-content:center;align-items:baseline;gap:6px;padding:6px 0}.day i{position:static;align-self:center}}
+#bar{display:flex;gap:2px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .f{background:none;border:0;font:inherit;font-size:13px;color:var(--mut);padding:4px 10px;border-radius:99px;cursor:pointer}
 .f.on{background:var(--fg);color:var(--bg)}
 #q{margin-left:auto;width:110px;font:inherit;font-size:13px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);outline:none;padding:3px}
-#prog{height:2px;background:var(--line);border-radius:2px;margin-bottom:6px;overflow:hidden}#prog div{height:100%;background:var(--acc);width:0;transition:width .3s}
-#tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.tg{font-size:12px;color:var(--acc);cursor:pointer;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:1px 8px;border-radius:99px;border:0;font-family:inherit}
+#prog{height:2px;background:var(--line);border-radius:2px;margin-bottom:4px;overflow:hidden}#prog div{height:100%;background:var(--acc);width:0;transition:width .3s}
+#tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:6px 0}#tags:empty{display:none}
+.tg{flex:none;font-size:12px;color:var(--acc);cursor:pointer;background:color-mix(in srgb,var(--acc) 10%,transparent);padding:1px 8px;border-radius:99px;border:0;font-family:inherit}
 .tg.on{background:var(--acc);color:#fff}
-.t{border-bottom:1px solid var(--line);padding:11px 2px}
+.t{border-bottom:1px solid var(--line);padding:8px 2px}
 .t.over{background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .row{display:flex;align-items:center;gap:11px}
 .ck{appearance:none;width:19px;height:19px;border:1.6px solid var(--mut);border-radius:50%;cursor:pointer;margin:0;flex:none;display:grid;place-content:center}
@@ -54,24 +57,24 @@ h1{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)
 .cal{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .cal a,.cal button{font:inherit;font-size:12px;color:var(--acc);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 11px;cursor:pointer}
 .edit{width:100%;font:inherit;border:0;outline:0;background:none;color:var(--fg);padding:0}
-#empty{text-align:center;color:var(--mut);padding:44px 0;font-size:14px}
-footer{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:12px;color:var(--mut);flex-wrap:wrap}
-footer .cal{margin:0 0 0 auto}
+#empty{margin:auto;text-align:center;color:var(--mut);padding:28px 0;font-size:14px}
+footer{display:flex;justify-content:flex-end;margin-top:12px}
+footer .cal{margin:0}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:13px;display:none;gap:12px;align-items:center;z-index:5}
 #toast button{background:none;border:0;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;filter:brightness(1.6)}
 </style>
 </head>
 <body>
 <main>
-<header><h1>Inline</h1><span><button class="ic" id="th" title="Theme">◐</button><button class="ic" id="help" title="Shortcuts">?</button></span></header>
-<input id="add" placeholder="Call mom tomorrow 5pm !2 #family" autocomplete="off" autofocus>
+<header><h1>Inline<span id="count"></span></h1><span><button class="ic" id="th" title="Theme">◐</button><button class="ic" id="help" title="Shortcuts">?</button></span></header>
+<input id="add" placeholder="Dentist friday 4pm !2 #health" autocomplete="off" autofocus>
 <div id="hint"></div>
 <div id="week"></div>
 <div id="bar"></div>
 <div id="prog"><div></div></div>
 <div id="tags"></div>
 <div id="list"></div>
-<footer><span id="count"></span><span class="cal"><button id="ics">Copy all as .ics</button><button id="clr">Clear done</button></span></footer>
+<footer><span class="cal"><button id="ics">Copy all as .ics</button><button id="clr">Clear done</button></span></footer>
 </main>
 <div id="toast"><span></span><button>Undo</button></div>
 <script>
@@ -187,7 +190,7 @@ var inp=$("#add");
 inp.addEventListener("input",function(){
   var p=parse(inp.value),b=[];
   if(p.due)b.push(fmtDue({due:p.due,time:p.time}));if(p.p)b.push("priority "+p.p);p.tags.forEach(function(g){b.push("#"+g)});
-  $("#hint").innerHTML=b.length?"Parsed: <b>"+esc(b.join(" · "))+"</b>":"Try: dentist friday 4pm !2 #health";
+  $("#hint").innerHTML=b.length?"Parsed: <b>"+esc(b.join(" · "))+"</b>":"";
 });
 inp.addEventListener("keydown",function(e){
   if(e.key==="Enter"&&inp.value.trim()){
@@ -196,7 +199,6 @@ inp.addEventListener("keydown",function(e){
     inp.value="";$("#hint").textContent="";save();render();
   }
 });
-$("#hint").textContent="Try: dentist friday 4pm !2 #health";
 var L=$("#list");
 function find(el){var n=el.closest(".t");return n?S.tasks.filter(function(t){return t.id===n.dataset.id})[0]:null}
 L.addEventListener("click",function(e){
