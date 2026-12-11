@@ -1,6 +1,6 @@
 # Inline
 
-**[Launch Live App →](https://closedlinks.github.io/<your-repo-name>/)**
+**[Launch Live App →](https://inline.github.io/<your-repo-name>/)**
 
 A minimalist, single-file to-do list web app with natural language task parsing, local storage persistence, and calendar integration.
 
